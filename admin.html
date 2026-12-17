@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Henico Spring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F2438;--navy2:#1A3752;--steel:#5B6B7B;--paper:#EDF0F3;--card:#FFFFFF;--line:#D3DAE1;--orange:#EE6A1F;--orange-d:#C24A07;--ok:#1E8556;--font-d:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--font-b:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--navy);font-family:var(--font-b);font-size:16px;line-height:1.5}
+h1,h2{font-family:var(--font-d);text-transform:uppercase;margin:0;line-height:1.05;letter-spacing:.02em}
+button,select,input{font:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.top{background:var(--navy);color:#fff;border-bottom:3px solid var(--orange)}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px;justify-content:space-between}
+.top h1{font-size:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:6px;padding:9px 18px;font-family:var(--font-d);font-weight:700;font-size:18px;letter-spacing:.04em;text-transform:uppercase;background:var(--orange);color:#1b0a00;cursor:pointer;text-decoration:none}
+.btn:hover{background:#FF8645}
+.btn.dark{background:var(--navy);color:#fff}
+.btn.dark:hover{background:var(--navy2)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.btn.sm{padding:5px 12px;font-size:16px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.in{border:2px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;color:var(--navy);width:100%}
+.in:focus{border-color:var(--navy);outline:0;box-shadow:0 0 0 3px rgba(238,106,31,.35)}
+select.in{width:auto;padding:5px 8px}
+.login{max-width:380px;margin:64px auto;background:#fff;border:1px solid var(--line);border-top:6px solid var(--orange);border-radius:10px;padding:24px}
+.login h2{font-size:30px;margin-bottom:6px}
+.login label{display:block;font-weight:600;margin:14px 0 4px}
+.err{color:#B42318;margin:10px 0 0;min-height:1.2em}
+main{padding:28px 0 60px}
+.info{color:var(--steel);margin:6px 0 16px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--paper);font-family:var(--font-d);text-transform:uppercase;letter-spacing:.06em;font-size:16px}
+tr.done td{color:var(--steel);background:#F7F8FA}
+.badge{display:inline-block;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:600;background:#E7F4EC;color:var(--ok)}
+.badge.done{background:#E6EAEE;color:var(--steel)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+a.wa{color:var(--orange-d);font-weight:600}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>Admin Henico Spring</h1><div class="bar"><button class="btn ghost sm" id="reload" type="button" hidden>Muat ulang</button><button class="btn ghost sm" id="logout" type="button" hidden>Keluar</button></div></div></header>
+
+<section class="login" id="login">
+  <h2>Masuk admin</h2>
+  <p class="info" style="margin:0">Halaman ini khusus admin bengkel.</p>
+  <form id="lf">
+    <label for="pw">Kata sandi</label>
+    <input class="in" id="pw" type="password" autocomplete="current-password">
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit" id="lb">Masuk</button>
+  </form>
+</section>
+
+<main class="wrap" id="panel" hidden>
+  <h2 style="font-size:34px">Reservasi mendatang</h2>
+  <p class="info">Saat unit selesai, pilih jam selesai lalu tekan Selesai. Jam sesudahnya langsung kosong dan bisa dipesan pelanggan. Contoh: unit masuk 08:00, pilih Selesai 10:00, maka jam 10:00 dan 11:00 kosong kembali.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Tanggal</th><th>Jam terkunci</th><th>Kode</th><th>Pelanggan</th><th>Mobil</th><th>Layanan dan catatan</th><th>Status</th><th>Aksi</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</main>
+
+<script>
+"use strict";
+/* ====== PENGATURAN ====== */
+const API="";   // tempel URL Web App Apps Script (berakhiran /exec), sama dengan di index.html
+/* ======================== */
+const HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const pad=n=>String(n).padStart(2,"0");
+const hh=h=>pad(h)+":00";
+const $=id=>document.getElementById(id);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function fmtTgl(k){const [y,m,d]=k.split("-").map(Number);const dt=new Date(y,m-1,d);return HARI[dt.getDay()]+", "+d+" "+BLN[m-1]+" "+y}
+let pw="";try{pw=sessionStorage.getItem("pw")||""}catch(e){}
+let busy=false,timer=null;
+const MSG={salah:"Kata sandi salah.",terkunci:"Terlalu banyak percobaan salah. Coba lagi 10 menit lagi.",belum_diatur:"Kata sandi admin belum diatur di Apps Script (Script properties).",busy:"Server sibuk, coba lagi.",server:"Terjadi kesalahan di server.",tidak_ditemukan:"Reservasi tidak ditemukan atau sudah diproses.",invalid:"Data tidak valid."};
+
+async function call(action,data){
+  if(!API)throw new Error("API belum diisi");
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action,password:pw},data||{}))});
+  return r.json();
+}
+function show(on){$("login").hidden=on;$("panel").hidden=!on;$("logout").hidden=!on;$("reload").hidden=!on}
+async function load(first){
+  if(busy)return;busy=true;
+  try{
+    const j=await call("adminList");
+    if(!j.ok){
+      if(first||j.error==="salah"||j.error==="terkunci"||j.error==="belum_diatur"){show(false);$("err").textContent=MSG[j.error]||"Gagal masuk.";try{sessionStorage.removeItem("pw")}catch(e){}}
+      return;
+    }
+    try{sessionStorage.setItem("pw",pw)}catch(e){}
+    show(true);render(j);
+    clearInterval(timer);timer=setInterval(()=>{if(!document.hidden&&!document.activeElement.closest("tbody"))load(false)},30000);
+  }catch(e){
+    $("err").textContent=API?"Tidak bisa terhubung ke server. Periksa koneksi dan URL Apps Script.":"URL Apps Script belum diisi di admin.html.";
+  }finally{busy=false}
+}
+function render(j){
+  const tb=$("rows");tb.textContent="";
+  if(!j.list.length){const tr=el("tr"),td=el("td",null,"Belum ada reservasi mendatang.");td.colSpan=8;tr.append(td);tb.append(tr);return}
+  j.list.forEach(b=>{
+    const done=b.status==="Selesai";
+    const tr=el("tr",done?"done":"");
+    tr.append(el("td",null,fmtTgl(b.date)),el("td",null,hh(b.start)+" – "+hh(b.end)),el("td",null,b.id));
+    const cu=el("td");cu.append(document.createTextNode(b.nama),document.createElement("br"));
+    const a=el("a","wa",b.wa);a.href="https://wa.me/"+encodeURIComponent(b.wa);a.target="_blank";a.rel="noopener";cu.append(a);tr.append(cu);
+    tr.append(el("td",null,b.mobil+" · "+b.plat),el("td",null,b.layanan+(b.catatan?" · "+b.catatan:"")));
+    const st=el("td");st.append(el("span","badge"+(done?" done":""),done?"Selesai":"Dikerjakan / menunggu"));tr.append(st);
+    const ac=el("td");
+    if(!done){
+      const box=el("div","acts");
+      const sel=el("select","in");sel.setAttribute("aria-label","Jam selesai untuk "+b.id);
+      const nowC=new Date().getHours()+(new Date().getMinutes()>0?1:0);
+      const def=b.date===j.hariIni?Math.min(Math.max(nowC,b.start+1),b.end):b.end;
+      for(let h=b.start+1;h<=b.end;h++){const o=el("option",null,"Selesai "+hh(h));o.value=String(h);if(h===def)o.selected=true;sel.append(o)}
+      const ok=el("button","btn sm","Selesai");ok.type="button";
+      ok.onclick=()=>act(ok,"adminFinish",{id:b.id,selesai:Number(sel.value)});
+      const ca=el("button","btn sm dark","Batalkan");ca.type="button";
+      ca.onclick=()=>{if(confirm("Batalkan reservasi "+b.id+"? Semua jamnya akan kosong kembali."))act(ca,"adminCancel",{id:b.id})};
+      box.append(sel,ok,ca);ac.append(box);
+    }
+    tr.append(ac);tb.append(tr);
+  });
+}
+async function act(btn,action,data){
+  btn.disabled=true;
+  try{const j=await call(action,data);if(!j.ok)alert(MSG[j.error]||"Gagal.")}catch(e){alert("Tidak bisa terhubung ke server.")}
+  busy=false;load(false);
+}
+$("lf").addEventListener("submit",e=>{e.preventDefault();pw=$("pw").value;$("err").textContent="";load(true)});
+$("logout").onclick=()=>{pw="";try{sessionStorage.removeItem("pw")}catch(e){}clearInterval(timer);show(false);$("pw").value=""};
+$("reload").onclick=()=>load(false);
+if(pw)load(true);
+</script>
+</body>
+</html>

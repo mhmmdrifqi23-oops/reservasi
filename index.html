@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Henico Spring | Bengkel kaki-kaki mobil Cibubur</title>
+<meta name="description" content="Henico Spring, bengkel service kaki-kaki mobil di Cibubur, Jakarta Timur. Shock absorber, ball joint, tie rod, bushing, dan spooring. Reservasi jam service online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Rencana: navy garasi + oranye keselamatan, huruf kondensed industrial. Tata letak: hero gelap, lalu panel reservasi sebagai pusat halaman. */
+:root{--navy:#0F2438;--navy2:#1A3752;--steel:#5B6B7B;--paper:#EDF0F3;--card:#FFFFFF;--line:#D3DAE1;--orange:#EE6A1F;--orange-d:#C24A07;--ok:#1E8556;--font-d:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--font-b:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--navy);font-family:var(--font-b);font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:var(--font-d);text-wrap:balance;margin:0;line-height:1.05;letter-spacing:.01em}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+img,svg{max-width:100%}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:3px solid var(--orange)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-d);font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:.03em}
+.brand svg{flex:none}
+.nav{display:flex;gap:22px;margin-left:auto;align-items:center}
+.nav a{text-decoration:none;font-weight:500;font-size:16px;opacity:.9}
+.nav a:hover{opacity:1;color:#FFB387}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:6px;padding:12px 22px;font-family:var(--font-d);font-weight:700;font-size:19px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;background:var(--orange);color:#1b0a00;transition:background .15s}
+.btn:hover{background:#FF8645}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn.dark{background:var(--navy);color:#fff}
+.btn.dark:hover{background:var(--navy2)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+@media (max-width:760px){.nav a.hide-s{display:none}.nav{gap:12px}.brand{font-size:20px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#atas" aria-label="Beranda">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#EE6A1F"/><path d="M17 5v4M10 9h14l-14 5h14l-14 5h14l-14 5h14M17 25v4" fill="none" stroke="#0F2438" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-nama>Henico Spring</span>
+    </a>
+    <nav class="nav" aria-label="Menu utama">
+      <a class="hide-s" href="#reservasi">Reservasi</a>
+      <a class="hide-s" href="#layanan">Layanan</a>
+      <a class="hide-s" href="#galeri">Galeri</a>
+      <a class="hide-s" href="#kontak">Kontak</a>
+      <a class="btn" href="#reservasi">Reservasi</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;padding:64px 0 56px;align-items:center}
+.eyebrow{display:inline-block;font-family:var(--font-d);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px;color:var(--orange);margin-bottom:14px}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:800;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p.lead{font-size:19px;max-width:54ch;color:#C9D5E0;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18)}
+.facts b{display:block;font-family:var(--font-d);font-size:34px;font-weight:700;line-height:1}
+.facts span{font-size:14px;color:#A8B8C8}
+.next{background:var(--card);color:var(--navy);border-radius:10px;padding:22px;box-shadow:0 14px 40px rgba(0,0,0,.3);border-top:6px solid var(--orange)}
+.next h2{font-size:22px;text-transform:uppercase;letter-spacing:.06em;color:var(--steel)}
+.next .big{font-family:var(--font-d);font-weight:800;font-size:46px;line-height:1;margin:10px 0 2px}
+.next .sub{color:var(--steel);margin:0 0 16px}
+.hazard{height:12px;background:repeating-linear-gradient(135deg,var(--orange) 0 12px,var(--navy) 12px 24px)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding:44px 0 40px}}
+</style>
+<main id="atas">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Henico Spring · Cibubur, Jakarta Timur</span>
+      <h1>Kaki-kaki mobil <em>nyaman lagi.</em> Jadwal pasti.</h1>
+      <p class="lead">Mobil terasa limbung, setir bergetar, atau muncul bunyi gluduk saat lewat jalan rusak? Serahkan ke teknisi Henico Spring. Kami menangani shock absorber, ball joint, tie rod, bushing, sampai spooring, supaya mobil kembali empuk dan stabil. Amankan jam service Anda sekarang, datang sesuai jadwal, dan mobil langsung dikerjakan tanpa antre.</p>
+      <div class="cta">
+        <a class="btn" href="#reservasi">Pilih jam reservasi</a>
+        <button class="btn ghost" type="button" id="heroChat">Tanya admin</button>
+      </div>
+      <div class="facts">
+        <div><b>07.00 – 17.00</b><span>Jam operasional</span></div>
+        <div><b>Online</b><span>Reservasi jam service</span></div>
+      </div>
+    </div>
+    <aside class="next" aria-label="Jadwal kosong terdekat">
+      <h2>Jadwal kosong terdekat</h2>
+      <div class="big" id="nextBig">Memuat jadwal…</div>
+      <p class="sub" id="nextSub">Mengecek slot yang tersedia.</p>
+      <div style="margin-top:16px"><button class="btn dark" type="button" id="nextGo" hidden>Pesan jam ini</button></div>
+    </aside>
+  </div>
+  <div class="hazard" aria-hidden="true"></div>
+</section>
+
+<style>
+.sec{padding:72px 0}
+.sec h2.t{font-size:clamp(34px,5vw,52px);text-transform:uppercase;font-weight:800}
+.sec p.d{color:var(--steel);max-width:60ch;margin:10px 0 0}
+.tag{display:inline-block;margin-top:10px;font-size:13px;color:var(--steel);border:1px dashed var(--steel);border-radius:4px;padding:2px 8px}
+.book{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:28px;overflow:hidden}
+.book .bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 20px;background:var(--navy);color:#fff;font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:3px 12px;background:rgba(255,255,255,.12)}
+.pill i{width:9px;height:9px;border-radius:50%;background:#7C8B99;display:inline-block}
+.pill[hidden]{display:none}
+.pill.live i{background:#47D18C}
+.pill.demo i{background:#FFB020}
+.step{padding:24px 20px;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step h3{font-size:26px;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.step h3 b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:6px;background:var(--orange);color:#1b0a00;font-size:20px}
+.days-w{display:flex;gap:8px;align-items:stretch}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;flex:1;min-width:0;scrollbar-width:thin}
+.day{flex:none;scroll-snap-align:start;width:92px;border:2px solid var(--line);background:#fff;border-radius:8px;padding:8px 6px;text-align:center;color:var(--navy)}
+.day .hr{font-size:13px;color:var(--steel);text-transform:uppercase;letter-spacing:.08em}
+.day .tg{font-family:var(--font-d);font-weight:800;font-size:34px;line-height:1}
+.day .bl{font-size:13px;color:var(--steel)}
+.day .st{display:block;margin-top:4px;font-size:12px;font-weight:600;color:var(--ok)}
+.day.full{background:#F3F4F6}
+.day.full .st{color:#9A3412}
+.day[aria-pressed="true"]{border-color:var(--orange);background:#FFF3EA;box-shadow:0 0 0 2px var(--orange) inset}
+.arrow{flex:none;width:38px;border:2px solid var(--line);background:#fff;border-radius:8px;font-size:20px;color:var(--navy)}
+.arrow:hover{border-color:var(--navy)}
+.screen{margin:6px auto 22px;max-width:620px;text-align:center;font-family:var(--font-d);letter-spacing:.3em;text-transform:uppercase;font-size:14px;color:var(--steel)}
+.screen div{height:14px;border-radius:50% 50% 0 0 / 100% 100% 0 0;background:linear-gradient(#C7D0D9,#EDF0F3);border-top:4px solid var(--navy);margin-bottom:6px}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px;max-width:760px;margin:0 auto}
+.seat{border:2px solid var(--ok);background:#EAF7F0;color:var(--navy);border-radius:10px 10px 4px 4px;padding:10px 8px;text-align:center;line-height:1.2;transition:transform .12s}
+.seat:hover:not([disabled]){transform:translateY(-2px)}
+.seat .tm{display:block;font-family:var(--font-d);font-weight:800;font-size:28px}
+.seat .en{display:block;font-size:13px;color:var(--steel)}
+.seat .ss{display:block;margin-top:4px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.seat[aria-pressed="true"]{background:var(--orange);border-color:var(--orange-d);color:#1b0a00}
+.seat[aria-pressed="true"] .en{color:#3b1a05}
+.seat.taken{background:var(--navy);border-color:var(--navy);color:#fff}
+.seat.taken .en{color:#A8B8C8}
+.seat.block{background:repeating-linear-gradient(135deg,#E6EAEE 0 6px,#F4F6F8 6px 12px);border-color:#B9C3CD;color:var(--steel)}
+.seat.past,.seat.full{background:#F0F2F4;border-color:#D8DEE4;color:#97A3AF}
+.seat[disabled]{cursor:not-allowed}
+.legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:18px 0 0;font-size:14px;color:var(--steel)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:16px;border-radius:4px;border:2px solid;display:inline-block}
+.sum{margin:18px auto 0;max-width:760px;font-weight:500}
+.tl{max-width:760px;margin:20px auto 0}
+.tl .track{position:relative;height:44px;background:#E6EAEE;border-radius:6px;overflow:hidden}
+.tl .blk{position:absolute;top:0;bottom:0;display:grid;place-items:center;font-size:13px;font-weight:600;color:#fff}
+.tl .blk.taken{background:var(--navy);border-right:2px solid #fff}
+.tl .blk.sel{background:var(--orange);color:#1b0a00;border-right:2px solid #fff}
+.tl .blk.past{background:repeating-linear-gradient(135deg,#C8D0D8 0 6px,#DCE2E8 6px 12px)}
+.tl .ticks{position:relative;height:20px;font-size:12px;color:var(--steel)}
+.tl .ticks span{position:absolute;transform:translateX(-50%);top:3px}
+.tl .ticks span:first-child{transform:none}
+.tl .ticks span:last-child{transform:translateX(-100%)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;max-width:760px}
+.fg .full{grid-column:1/-1}
+label.l{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.in{width:100%;border:2px solid var(--line);border-radius:8px;padding:11px 12px;font:inherit;color:var(--navy);background:#fff}
+.in:focus{border-color:var(--navy);outline:0;box-shadow:0 0 0 3px rgba(238,106,31,.35)}
+.er{color:#B42318;font-size:14px;min-height:0;margin:3px 0 0}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk label{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;background:#fff;font-size:15px}
+.chk input{accent-color:var(--orange);width:16px;height:16px}
+.chk label:has(input:checked){border-color:var(--orange);background:#FFF3EA}
+.fmsg{max-width:760px;margin:14px 0 0;padding:10px 14px;border-radius:8px;background:#FEF0EE;color:#8A1C12;border:1px solid #F3B8B0}
+.ok{max-width:760px;border:2px solid var(--ok);background:#F0FAF5;border-radius:12px;padding:22px}
+.ok h3{font-size:30px;text-transform:uppercase;color:var(--ok)}
+.ok .code{font-family:var(--font-d);font-weight:800;font-size:42px;letter-spacing:.06em;margin:6px 0}
+.ok dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:12px 0 18px}
+.ok dt{color:var(--steel)}
+.ok dd{margin:0;font-weight:600}
+@media (max-width:620px){.fg{grid-template-columns:1fr}.seats{grid-template-columns:repeat(2,1fr)}}
+</style>
+<section class="sec" id="reservasi">
+  <div class="wrap">
+    <h2 class="t">Reservasi jam service</h2>
+    <p class="d">Pilih tanggal dan jam masuk mobil Anda. Jam yang sudah dipesan tidak bisa dipilih pelanggan lain.</p>
+    <div class="book">
+      <div class="bar"><span>Jam buka 07.00 – 17.00</span><span id="modePill" class="pill demo" hidden><i></i><span></span></span></div>
+      <div id="formArea">
+        <div class="step">
+          <h3><b>1</b>Pilih tanggal</h3>
+          <div class="days-w">
+            <button class="arrow" type="button" id="dPrev" aria-label="Tanggal sebelumnya">‹</button>
+            <div class="days" id="days" role="group" aria-label="Pilih tanggal"></div>
+            <button class="arrow" type="button" id="dNext" aria-label="Tanggal berikutnya">›</button>
+          </div>
+        </div>
+        <div class="step">
+          <h3><b>2</b>Pilih jam masuk mobil</h3>
+          <div class="screen"><div></div>Pintu garasi</div>
+          <div class="seats" id="seats" role="group" aria-label="Pilih jam masuk"></div>
+          <div class="legend" aria-hidden="true">
+            <span><i style="border-color:var(--ok);background:#EAF7F0"></i>Tersedia</span>
+            <span><i style="border-color:var(--orange-d);background:var(--orange)"></i>Pilihan Anda</span>
+            <span><i style="border-color:var(--navy);background:var(--navy)"></i>Terisi</span>
+            <span><i style="border-color:#D8DEE4;background:#F0F2F4"></i>Lewat / penuh</span>
+          </div>
+          <p class="sum" id="sum" aria-live="polite">Pilih jam masuk untuk melihat estimasi selesai.</p>
+        </div>
+        <div class="step">
+          <h3><b>3</b>Data mobil Anda</h3>
+          <form id="rf" novalidate>
+            <div class="fg">
+              <div><label class="l" for="fNama">Nama</label><input class="in" id="fNama" autocomplete="name"><p class="er" id="eNama"></p></div>
+              <div><label class="l" for="fWa">Nomor WhatsApp</label><input class="in" id="fWa" inputmode="tel" placeholder="08123456789" autocomplete="tel"><p class="er" id="eWa"></p></div>
+              <div><label class="l" for="fMobil">Merek dan tipe mobil</label><input class="in" id="fMobil" placeholder="Contoh: Toyota Avanza 2018"><p class="er" id="eMobil"></p></div>
+              <div><label class="l" for="fPlat">Plat nomor</label><input class="in" id="fPlat" placeholder="B 1234 XYZ" autocapitalize="characters"><p class="er" id="ePlat"></p></div>
+              <div class="full"><span class="l" id="lLay">Yang ingin dikerjakan</span>
+                <div class="chk" role="group" aria-labelledby="lLay" id="fLay"></div><p class="er" id="eLay"></p></div>
+              <div class="full"><label class="l" for="fCat">Keluhan atau catatan (opsional)</label><textarea class="in" id="fCat" rows="3" placeholder="Contoh: bunyi gluduk di roda depan kiri saat lewat jalan rusak"></textarea></div>
+            </div>
+            <div class="fmsg" id="fMsg" hidden role="alert"></div>
+            <div style="margin-top:18px"><button class="btn" type="submit" id="fBtn">Konfirmasi reservasi</button></div>
+          </form>
+        </div>
+      </div>
+      <div id="okArea" class="step" hidden></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.svc{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:30px}
+.card{background:var(--paper);border-radius:10px;padding:22px;border-top:6px solid var(--orange)}
+.card h3{font-size:28px;text-transform:uppercase}
+.card p{margin:8px 0 0;color:#33495E}
+.card .gj{display:block;margin-top:12px;font-size:14px;color:var(--steel)}
+.card .gj b{color:var(--navy)}
+</style>
+<section class="sec svc" id="layanan">
+  <div class="wrap">
+    <h2 class="t">Layanan kaki-kaki</h2>
+    <p class="d">Kenali bagian yang bermasalah dari gejalanya, lalu pesan jam untuk pemeriksaan dan perbaikan.</p>
+    <div class="cards">
+      <article class="card"><h3>Shock absorber</h3><p>Penggantian dan perbaikan peredam kejut depan dan belakang.</p><span class="gj"><b>Gejala:</b> mobil memantul berulang setelah melewati lubang, oli rembes di batang shock.</span></article>
+      <article class="card"><h3>Ball joint &amp; tie rod end</h3><p>Pemeriksaan kelonggaran dan penggantian sambungan roda dan setir.</p><span class="gj"><b>Gejala:</b> bunyi gluduk saat roda berputar atau lewat jalan rusak, setir terasa longgar.</span></article>
+      <article class="card"><h3>Link stabilizer &amp; bushing</h3><p>Penggantian karet dan penghubung stabilizer, bushing arm, dan bushing as.</p><span class="gj"><b>Gejala:</b> bunyi kletek di tikungan, bodi terasa oleng.</span></article>
+      <article class="card"><h3>Rack end &amp; kemudi</h3><p>Pemeriksaan sistem kemudi dan penggantian rack end.</p><span class="gj"><b>Gejala:</b> setir bergetar, berat, atau tidak kembali lurus.</span></article>
+      <article class="card"><h3>Per (coil spring)</h3><p>Penggantian per yang lemah atau patah.</p><span class="gj"><b>Gejala:</b> tinggi bodi turun sebelah, ban menggesek bodi.</span></article>
+      <article class="card"><h3>Spooring &amp; balancing</h3><p>Penyetelan sudut roda dan penyeimbangan setelah perbaikan kaki-kaki.</p><span class="gj"><b>Gejala:</b> mobil menarik ke satu sisi, ban aus tidak rata.</span></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:12px;margin-top:30px}
+.ph{position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(150deg,var(--navy2),var(--navy));color:#fff;display:flex;align-items:flex-end;padding:14px}
+.ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 16px)}
+.ph::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(135deg,var(--orange) 0 10px,var(--navy) 10px 20px)}
+.ph span{position:relative;font-family:var(--font-d);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.05em}
+.ph small{position:relative;display:block;font-family:var(--font-b);font-size:12px;font-weight:400;text-transform:none;letter-spacing:0;color:#A8B8C8}
+.ph.a{grid-column:span 3;grid-row:span 2}
+.ph.b,.ph.c{grid-column:span 3}
+.ph.d,.ph.e,.ph.f{grid-column:span 2}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:700px){.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px}.ph.a{grid-column:span 2}.ph.b,.ph.c,.ph.d,.ph.e,.ph.f{grid-column:span 1}}
+.ph.front{height:clamp(220px,42vw,440px)}
+.ph.has span{display:none}
+</style>
+<section class="sec" id="galeri">
+  <div class="wrap">
+    <h2 class="t">Bengkel kami</h2>
+    <figure class="ph front" style="margin:30px 0 0"><img src="foto-depan.jpg" alt="Tampak depan bengkel" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><span>Tampak depan bengkel<small>Unggah foto-depan.jpg ke repositori</small></span></figure>
+  </div>
+</section>
+
+<style>
+.admin{background:#fff;border-top:3px solid var(--orange)}
+.tbl{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:8px}
+.tbl table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--paper);font-family:var(--font-d);text-transform:uppercase;letter-spacing:.06em}
+.btn.sm{padding:6px 12px;font-size:15px}
+</style>
+</main>
+
+<style>
+.foot{background:var(--navy);color:#C9D5E0;padding:48px 0 90px}
+.foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.foot h2{color:#fff;font-size:24px;text-transform:uppercase;margin-bottom:10px}
+.foot p{margin:4px 0}
+.foot a{color:#FFB387}
+.foot .sm{grid-column:1/-1;font-size:13px;color:#8EA0B2;border-top:1px solid rgba(255,255,255,.15);padding-top:16px;margin-top:6px}
+</style>
+<footer class="foot" id="kontak">
+  <div class="wrap">
+    <div><h2 data-nama>Henico Spring</h2><p>Bengkel service kaki-kaki mobil.</p></div>
+    <div><h2>Alamat</h2><p id="fAlamat"></p></div>
+    <div><h2>Jam buka</h2><p>Setiap hari 07.00 – 17.00</p><p>Reservasi online 24 jam.</p></div>
+    <div><h2>Hubungi</h2><p>WhatsApp: <a id="fWaLink" target="_blank" rel="noopener" href="#"></a></p></div>
+    <p class="sm">&copy; <span data-nama></span></p>
+  </div>
+</footer>
+
+<style>
+.cs-btn{position:fixed;right:16px;bottom:16px;z-index:40;border:0;border-radius:99px;padding:12px 22px;background:var(--orange);color:#1b0a00;font-family:var(--font-d);font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.04em;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.cs{position:fixed;right:16px;bottom:80px;z-index:41;width:min(360px,100% - 32px);max-height:calc(100% - 100px);display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden;border:1px solid var(--line)}
+.cs[hidden]{display:none}
+.cs header{background:var(--navy);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--orange)}
+.cs header b{font-family:var(--font-d);font-size:22px;text-transform:uppercase;letter-spacing:.04em;line-height:1}
+.cs header small{display:block;color:#A8B8C8;font-size:13px}
+.cs header button{background:none;border:0;color:#fff;font-size:28px;line-height:1;padding:0 4px}
+.cs .body{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.cs .hint{margin:0;font-size:14px;color:var(--steel)}
+.cs .qr{display:flex;flex-direction:column;gap:6px}
+.cs .qr button{text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 12px;font-size:14px;color:var(--navy)}
+.cs .qr button:hover{border-color:var(--navy);background:#fff}
+.cs textarea.in{resize:none}
+.cs .er{margin:0}
+.cs .btn{width:100%}
+</style>
+<button class="cs-btn" type="button" id="csBtn" aria-expanded="false" aria-controls="cs">Chat CS</button>
+<section class="cs" id="cs" hidden aria-label="Tanya admin">
+  <header><div><b>Tanya admin</b><small>Dibalas lewat WhatsApp</small></div><button type="button" id="csX" aria-label="Tutup">×</button></header>
+  <div class="body">
+    <p class="hint">Pilih pertanyaan di bawah atau tulis sendiri. Anda akan diarahkan ke WhatsApp admin.</p>
+    <div class="qr" id="qr" aria-label="Contoh pertanyaan"></div>
+    <div>
+      <label class="l" for="csMsg">Pertanyaan Anda</label>
+      <textarea class="in" id="csMsg" rows="3" placeholder="Tulis pertanyaan Anda di sini"></textarea>
+      <p class="er" id="csErr" role="alert"></p>
+    </div>
+    <a class="btn" id="csSend" href="#" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
+  </div>
+</section>
+
+<script>
+"use strict";
+/* ====== PENGATURAN: ubah di sini ====== */
+const CFG={
+  nama:"Henico Spring",
+  wa:"6289529640717",                  // nomor WhatsApp admin, format 62 tanpa +
+  waTampil:"0895-2964-0717",
+  alamat:"Jl. Raya Bogor No.KM 26,5, RT.11/RW.4, Cibubur, Kec. Ciracas, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13640",
+  buka:7, tutup:17,                    // jam operasional
+  masukTerakhir:15,                    // jam masuk terakhir yang bisa dipesan
+  durasi:3,                            // jam terkunci per mobil (tidak ditampilkan ke pelanggan)
+  maksMobil:4,                         // maksimal mobil per hari
+  hariKedepan:21,                      // berapa hari ke depan bisa dipesan
+  api:"",                              // URL Web App Apps Script (berakhiran /exec). Kosong = mode demo
+  layanan:["Shock absorber","Ball joint / tie rod","Link stabilizer / bushing","Rack end / kemudi","Per (coil spring)","Spooring / balancing","Belum tahu, mohon diperiksa"]
+};
+/* ====================================== */
+const HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const pad=n=>String(n).padStart(2,"0");
+const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const hh=h=>pad(h)+":00";
+const $=id=>document.getElementById(id);
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const goTo=id=>$(id).scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function fmtTgl(k){const [y,m,d]=k.split("-").map(Number);const dt=new Date(y,m-1,d);return HARI[dt.getDay()]+", "+d+" "+BLN[m-1]+" "+y}
+const waLink=t=>"https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(t);
+
+document.querySelectorAll("[data-nama]").forEach(e=>e.textContent=CFG.nama);
+$("fAlamat").textContent=CFG.alamat;
+$("fWaLink").textContent=CFG.waTampil;$("fWaLink").href=waLink("Halo "+CFG.nama+", saya ingin bertanya.");
+
+/* ====== data ====== */
+const LS="bengkel.reservasi.v2";
+let mem;try{mem=JSON.parse(localStorage.getItem(LS))||{slots:{}}}catch(e){mem={slots:{}}}
+const memSave=()=>{try{localStorage.setItem(LS,JSON.stringify(mem))}catch(e){}};
+
+const days=Array.from({length:CFG.hariKedepan},(_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i);return d});
+const S={map:{},date:key(days[0]),hour:null,busy:false,sig:""};
+const lastStart=CFG.masukTerakhir;
+const starts=Array.from({length:lastStart-CFG.buka+1},(_,i)=>CFG.buka+i);
+
+/* Satu reservasi = {id,start,end}. Data pelanggan tidak pernah dikirim ke halaman ini. */
+async function loadAll(){
+  try{
+    if(CFG.api){
+      const r=await fetch(CFG.api+"?action=slots",{redirect:"follow"});
+      const j=await r.json();
+      if(!j.ok)throw new Error("bad");
+      const m={};j.slots.forEach(b=>{(m[b.date]=m[b.date]||[]).push({id:b.date+"_"+b.start,start:Number(b.start),end:Number(b.end)})});
+      S.map=m;setPill("live");
+    }else{
+      const m=JSON.parse(JSON.stringify(mem.slots));
+      Object.keys(m).forEach(k=>m[k].forEach(b=>{b.end=b.end||b.start+CFG.durasi}));
+      S.map=m;setPill("demo");
+    }
+  }catch(e){setPill("err")}
+  if(S.hour!=null&&slotStatus(S.date,S.hour)!=="ok")S.hour=null;
+  renderAll();
+}
+function isPast(date,h){return date===key(new Date())&&new Date().getHours()>=h}
+function slotStatus(date,h){
+  if(isPast(date,h))return"past";
+  const bs=S.map[date]||[],D=CFG.durasi;
+  if(bs.some(b=>b.start<h+D&&h<b.end))return bs.some(b=>b.start===h)?"taken":"block";
+  if(bs.length>=CFG.maksMobil)return"full";
+  return"ok";
+}
+const dayFull=date=>!starts.some(h=>slotStatus(date,h)==="ok");
+
+async function saveBooking(rec){
+  if(!CFG.api){
+    mem.slots[rec.date]=(mem.slots[rec.date]||[]).concat([{id:rec.id,start:rec.start,end:rec.end}]);memSave();return;
+  }
+  const r=await fetch(CFG.api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"book",date:rec.date,start:rec.start,nama:rec.nama,wa:rec.wa,mobil:rec.mobil,plat:rec.plat,layanan:rec.layanan,catatan:rec.catatan})});
+  const j=await r.json();
+  if(!j.ok)throw new Error(j.error||"gagal");
+  rec.id=j.id;
+}
+
+/* ====== tampilan pelanggan ====== */
+function renderDays(){
+  const box=$("days");box.textContent="";
+  days.forEach((d,i)=>{
+    const k=key(d),full=dayFull(k);
+    const b=el("button","day"+(full?" full":""));b.type="button";b.id="day-"+k;
+    b.setAttribute("aria-pressed",String(k===S.date));
+    b.append(el("span","hr",i===0?"Hari ini":HARI[d.getDay()].slice(0,3)),el("span","tg",String(d.getDate())),el("span","bl",BLN[d.getMonth()]),el("span","st",full?"Penuh":"Tersedia"));
+    b.style.display="block";
+    b.onclick=()=>{S.date=k;S.hour=null;S.sig="";renderAll()};
+    box.append(b);
+  });
+}
+function renderSeats(){
+  const box=$("seats");box.textContent="";
+  const label={ok:"Tersedia",taken:"Terisi",block:"Terisi",full:"Penuh",past:"Lewat"};
+  starts.forEach(h=>{
+    const st=slotStatus(S.date,h);
+    const b=el("button","seat "+(st==="ok"?"":st));b.type="button";
+    b.append(el("span","tm",hh(h)),el("span","ss",st==="ok"&&S.hour===h?"Dipilih":label[st]));
+    b.setAttribute("aria-pressed",String(S.hour===h));
+    if(st!=="ok"){b.disabled=true;b.setAttribute("aria-pressed","false")}
+    b.setAttribute("aria-label","Jam "+hh(h)+", "+label[st]);
+    b.onclick=()=>{S.hour=h;S.sig="";renderAll()};
+    box.append(b);
+  });
+}
+function renderSum(){
+  $("sum").textContent=S.hour==null?"Pilih jam masuk mobil untuk "+fmtTgl(S.date)+".":"Terpilih: "+fmtTgl(S.date)+", jam "+hh(S.hour)+".";
+}
+function renderHero(){
+  for(const d of days){
+    const k=key(d);const h=starts.find(x=>slotStatus(k,x)==="ok");
+    if(h!=null){
+      $("nextBig").textContent=hh(h);
+      $("nextSub").textContent=fmtTgl(k);
+      const g=$("nextGo");g.hidden=false;g.onclick=()=>{S.date=k;S.hour=h;S.sig="";renderAll();goTo("reservasi")};
+      return;
+    }
+  }
+  $("nextBig").textContent="Penuh";$("nextSub").textContent="Belum ada jam kosong dalam "+CFG.hariKedepan+" hari ke depan. Tanya admin lewat chat.";$("nextGo").hidden=true;
+}
+function renderAll(){
+  const sig=JSON.stringify([S.map,S.date,S.hour]);
+  if(sig===S.sig)return;S.sig=sig;
+  const keep=$("days").scrollLeft;
+  renderDays();renderSeats();renderSum();renderHero();
+  $("days").scrollLeft=keep;
+}
+$("dPrev").onclick=()=>$("days").scrollBy({left:-300,behavior:reduce?"auto":"smooth"});
+$("dNext").onclick=()=>$("days").scrollBy({left:300,behavior:reduce?"auto":"smooth"});
+
+/* ====== formulir ====== */
+const fLay=$("fLay");
+CFG.layanan.forEach((t,i)=>{const l=el("label");const c=document.createElement("input");c.type="checkbox";c.value=t;c.id="lay"+i;l.htmlFor=c.id;l.append(c,document.createTextNode(t));fLay.append(l)});
+function normWa(v){let d=v.replace(/[^\d]/g,"");if(d.startsWith("0"))d="62"+d.slice(1);return d}
+function setErr(id,m){$(id).textContent=m||""}
+function makeId(date){const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let r="";for(let i=0;i<4;i++)r+=c[Math.floor(Math.random()*c.length)];return "BK"+date.slice(5).replace("-","")+"-"+r}
+function showMsg(m){const b=$("fMsg");b.textContent=m;b.hidden=!m}
+$("rf").addEventListener("submit",async e=>{
+  e.preventDefault();if(S.busy)return;
+  const nama=$("fNama").value.trim(),wa=normWa($("fWa").value),mobil=$("fMobil").value.trim(),plat=$("fPlat").value.trim().toUpperCase(),cat=$("fCat").value.trim();
+  const lay=[...fLay.querySelectorAll("input:checked")].map(i=>i.value);
+  let bad=false;
+  setErr("eNama",nama.length<2?"Isi nama Anda.":"");bad=bad||nama.length<2;
+  const wbad=!/^62\d{8,13}$/.test(wa);setErr("eWa",wbad?"Isi nomor WhatsApp yang aktif, contoh 08123456789.":"");bad=bad||wbad;
+  setErr("eMobil",mobil.length<2?"Isi merek dan tipe mobil.":"");bad=bad||mobil.length<2;
+  const pbad=plat.length<3;setErr("ePlat",pbad?"Isi plat nomor.":"");bad=bad||pbad;
+  setErr("eLay",lay.length?"":"Pilih minimal satu layanan.");bad=bad||!lay.length;
+  if(S.hour==null){showMsg("Pilih tanggal dan jam masuk di langkah 1 dan 2 terlebih dulu.");goTo("reservasi");return}
+  if(bad){showMsg("Lengkapi data yang ditandai merah.");return}
+  showMsg("");S.busy=true;$("fBtn").disabled=true;$("fBtn").textContent="Menyimpan…";
+  try{
+    S.sig="";await loadAll();
+    const date=S.date,h=S.hour;
+    if(h==null||slotStatus(date,h)!=="ok"){showMsg("Jam yang Anda pilih baru saja diambil pelanggan lain. Pilih jam lain yang masih tersedia.");S.hour=null;S.sig="";renderAll();return}
+    const rec={id:makeId(date),date,start:h,end:Math.min(h+CFG.durasi,CFG.tutup),unit:mobil+" · "+plat,nama,wa,mobil,plat,layanan:lay,catatan:cat};
+    await saveBooking(rec);
+    S.sig="";await loadAll();
+    showOk(rec);
+  }catch(err){
+    if(err&&["conflict","past","penuh"].includes(err.message)){showMsg("Jam yang Anda pilih baru saja diambil pelanggan lain. Pilih jam lain.");S.hour=null;S.sig="";loadAll()}
+    else showMsg("Reservasi belum tersimpan. Coba lagi, atau pesan lewat WhatsApp "+CFG.waTampil+".");
+  }finally{S.busy=false;$("fBtn").disabled=false;$("fBtn").textContent="Konfirmasi reservasi"}
+});
+function showOk(r){
+  const box=$("okArea");box.textContent="";
+  const wrap=el("div","ok");
+  wrap.append(el("h3",null,"Reservasi tercatat"),el("div","code",r.id));
+  const dl=el("dl");
+  [["Tanggal",fmtTgl(r.date)],["Jam masuk",hh(r.start)],["Nama",r.nama],["Mobil",r.mobil+" ("+r.plat+")"],["Layanan",r.layanan.join(", ")]].forEach(([a,b])=>{dl.append(el("dt",null,a),el("dd",null,b))});
+  const msg="Halo "+CFG.nama+", saya "+r.nama+" sudah reservasi online.\nKode: "+r.id+"\nTanggal: "+fmtTgl(r.date)+"\nJam masuk: "+hh(r.start)+"\nMobil: "+r.mobil+" ("+r.plat+")\nLayanan: "+r.layanan.join(", ")+(r.catatan?"\nCatatan: "+r.catatan:"");
+  const a=el("a","btn","Kirim konfirmasi via WhatsApp");a.href=waLink(msg);a.target="_blank";a.rel="noopener";
+  const again=el("button","btn dark","Buat reservasi lain");again.type="button";again.style.marginLeft="10px";
+  again.onclick=()=>{$("okArea").hidden=true;$("formArea").hidden=false;S.hour=null;S.sig="";$("rf").reset();renderAll()};
+  const p=el("p",null,"Simpan kode ini dan datang sebelum jam "+hh(r.start)+". Kirim konfirmasi ke WhatsApp bengkel agar admin menerima data mobil Anda.");
+  const row=el("div");row.append(a,again);
+  wrap.append(dl,p,row);box.append(wrap);
+  box.hidden=false;$("formArea").hidden=true;goTo("reservasi");
+}
+
+/* ====== chat CS: diteruskan ke WhatsApp admin ====== */
+const chips=["Apakah jadwal hari ini masih ada yang kosong?","Berapa perkiraan biaya untuk keluhan kaki-kaki saya?","Saya ingin mengubah atau membatalkan reservasi."];
+chips.forEach(c=>{const b=el("button",null,c);b.type="button";b.onclick=()=>{$("csMsg").value=c;$("csMsg").focus()};$("qr").append(b)});
+function csOpen(o){
+  $("cs").hidden=!o;$("csBtn").setAttribute("aria-expanded",String(o));
+  if(o)$("csMsg").focus();
+}
+$("csBtn").onclick=()=>csOpen($("cs").hidden);
+$("csX").onclick=()=>{csOpen(false);$("csBtn").focus()};
+$("heroChat").onclick=()=>csOpen(true);
+$("csSend").addEventListener("click",e=>{
+  const m=$("csMsg").value.trim();
+  if(!m){e.preventDefault();$("csErr").textContent="Tulis pertanyaan Anda terlebih dulu.";$("csMsg").focus();return}
+  $("csErr").textContent="";
+  $("csSend").href=waLink("Halo "+CFG.nama+", "+m);
+});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("cs").hidden)$("csX").click()});
+
+/* ====== mulai ====== */
+function setPill(m){const p=$("modePill");p.hidden=m!=="err";p.lastChild.textContent="Jadwal belum bisa dimuat. Muat ulang halaman atau hubungi admin lewat WhatsApp"}
+loadAll();
+setInterval(()=>{if(!S.busy&&!document.hidden)loadAll()},20000);
+</script>
+</body>
+</html>
